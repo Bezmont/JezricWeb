@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AltraPlugHost Guide - Jezric Software</title>
+    <link href="../site.css" rel="stylesheet" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../images/icon_32.ico" />
+    <style>
+        /* Manual-only additions to site.css (the same as the Talea manuals') */
+        .ManualToc {
+            columns: 2;
+            column-gap: 30px;
+            padding-left: 20px;
+            margin-top: 0px;
+        }
+
+        .ManualToc li {
+            padding-bottom: 4px;
+            break-inside: avoid;
+        }
+
+        .ProductSection h3 {
+            padding-top: 18px;
+            padding-bottom: 4px;
+            font-size: 15pt;
+            font-weight: normal;
+            color: #efefef;
+        }
+
+        .ProductSection p {
+            margin-top: 0px;
+        }
+
+        .ManualTableWrap {
+            width: 0;
+            min-width: 100%;
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        .ManualTable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.5pt;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .ManualTable th {
+            background-color: #1b2733;
+            color: #efefef;
+            font-weight: normal;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-variant: small-caps;
+            font-size: 12pt;
+            padding: 6px 8px;
+            border: 1px solid #56697c;
+        }
+
+        .ManualTable td {
+            padding: 6px 8px;
+            border: 1px solid #56697c;
+            vertical-align: top;
+            color: #dfe6ec;
+        }
+
+        .ManualTable td:first-child {
+            white-space: nowrap;
+            color: #efefef;
+        }
+
+        .ManualNote {
+            background-color: #1b2733;
+            border-left: 3px solid #b44b4b;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            color: #d6e2ec;
+        }
+
+        .BackToTop {
+            font-size: 9pt;
+            text-align: right;
+            padding-top: 6px;
+        }
+
+        kbd {
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 9pt;
+            background-color: #1b2733;
+            border: 1px solid #56697c;
+            border-radius: 3px;
+            padding: 0px 4px;
+        }
+    </style>
+</head>
+<body style="background: fixed; background-color: #3d5369; background-image: url(../images/jezric-background.png); background-position: top left; background-repeat: no-repeat; ">
+
+    <div id="logodiv" class="MainTable" style="padding-top:20px;">
+        <table width="100%">
+            <tr>
+                <td>
+                    <center>
+
+                        <table id="mainContentTable">
+                            <tr>
+                                <td style="border-top:solid 1px Gray;padding-bottom:30px;">
+
+                                    <center><h1>AltraPlugHost</h1></center>
+                                    <center><div class="ProductTagline" style="padding-bottom:0px;">A VST3 plug-in host for Ableton Live on Windows &middot; User Guide</div></center>
+                                    <center><div class="ProductThumbHint"><a href="../">&larr; Jezric Software</a></div></center>
+
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Overview -->
+                            <tr>
+                                <td class="ProductSection" id="top">
+
+                                    <h2>Overview</h2>
+                                    <div class="ProductTagline">
+                                        AltraPlugHost is a plug-in that hosts another plug-in. You load it in Live, pick the plug-in you want inside it, and use
+                                        that plug-in as you normally would, except that its window opens instantly every time after the first.
+                                    </div>
+
+                                    <a href="images/altraplughost-browser.png" class="ProductThumb" target="_blank" title="Click to enlarge">
+                                        <img src="images/altraplughost-browser.png" alt="AltraPlugHost's plug-in browser in Live: a grid of plug-in screenshots with search and filters" />
+                                    </a>
+                                    <div class="ProductThumbHint">Choosing a plug-in in AltraPlugHost's browser. Click to enlarge</div>
+
+                                    <div style="padding-top:12px;"></div>
+
+                                    <ul class="ProductFeatures">
+                                        <li><b>Instant reopening</b>: the hosted plug-in's window is built once and kept, however often you close and reopen it.</li>
+                                        <li><b>Behaves like the plug-in itself</b>: audio and MIDI pass through, latency is reported to Live, state is saved with the Set, and automation works through 4096 parameter slots that take the hosted plug-in's names.</li>
+                                        <li><b>Compact windows</b>: collapse a plug-in window to a slim bar, snapped into a row along the top or bottom of the screen, or floating.</li>
+                                        <li><b>Plug-in browser</b> with a screenshot of every plug-in, search and filters, using <a href="../#plugbrowser">PlugBrowser</a>'s catalog.</li>
+                                        <li><b>Multi-channel MIDI</b>: <b>AltraPlugHost Receiver</b> splits a plug-in's MIDI output by channel, so each part of a multi-channel instrument such as Maschine can be recorded on its own track.</li>
+                                    </ul>
+
+                                    <h3>Contents</h3>
+                                    <ol class="ManualToc">
+                                        <li><a href="#why">Why it exists</a></li>
+                                        <li><a href="#install">Installing</a></li>
+                                        <li><a href="#variants">The three plug-ins</a></li>
+                                        <li><a href="#quickstart">Quick start</a></li>
+                                        <li><a href="#window">The window &amp; toolbar</a></li>
+                                        <li><a href="#collapse">Collapsing windows</a></li>
+                                        <li><a href="#browser">Choosing a plug-in</a></li>
+                                        <li><a href="#automation">Automation</a></li>
+                                        <li><a href="#state">Saving, latency &amp; MIDI</a></li>
+                                        <li><a href="#receiver">Multi-channel MIDI</a></li>
+                                        <li><a href="#how">How it works</a></li>
+                                        <li><a href="#tips">Tips &amp; known limits</a></li>
+                                    </ol>
+
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Why -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="why">
+
+                                    <h2>Why It Exists</h2>
+
+                                    <h3>Slow plug-in windows</h3>
+                                    <p>
+                                        Some plug-ins take seconds to open their window: Komplete Kontrol, Kontakt and many big synths. While a window is being
+                                        built, Live's whole interface freezes. Live also <b>destroys a plug-in's window every time you close it</b> (the plug-in
+                                        itself stays loaded and keeps playing), so the next time you open it, the window is built from scratch and you wait
+                                        again. If you move between a few heavy instruments while writing, that adds up to a lot of frozen seconds.
+                                    </p>
+                                    <p>
+                                        AltraPlugHost sits between Live and the plug-in. Live still destroys <i>AltraPlugHost's</i> window when you close it,
+                                        which is cheap. Just before that happens, AltraPlugHost moves the hosted plug-in's window out into a hidden window of its
+                                        own. The plug-in never notices, so nothing is torn down. When you open the device again, the same window is moved back in.
+                                        The first open still costs what it always did; every open after that is instant.
+                                    </p>
+
+                                    <h3>MIDI channels Live throws away</h3>
+                                    <p>
+                                        When one track takes MIDI from another track's plug-in, Live merges all the MIDI channels into one, and clips don't
+                                        keep channels anyway. So an instrument that plays several parts on different channels (Maschine, with each group on its
+                                        own channel, for example) can't be recorded part by part into separate tracks. <a href="#receiver">AltraPlugHost
+                                        Receiver</a> picks up the hosted plug-in's MIDI directly from AltraPlugHost, channels intact, and passes on just the
+                                        channel you choose.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Install -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="install">
+
+                                    <h2>Installing</h2>
+
+                                    <ol class="ProductFeatures">
+                                        <li>Download the zip from the <a href="https://github.com/Bezmont/AltraPlugHost/releases/latest" target="_blank">latest release</a> and unzip it.</li>
+                                        <li>Copy the three <code>.vst3</code> folders into <code>C:\Program Files\Common Files\VST3</code>:
+                                            <code>AltraPlugHost FX.vst3</code>, <code>AltraPlugHost Instrument.vst3</code> and <code>AltraPlugHost Receiver.vst3</code>
+                                            (the Receiver is only needed for multi-channel MIDI).</li>
+                                        <li>In Live, rescan plug-ins: <i>Settings &rarr; Plug-Ins &rarr; Rescan</i>.</li>
+                                    </ol>
+
+                                    <p>
+                                        <b>Requirements:</b> Windows 10 or 11, 64-bit, and Ableton Live (developed and tested with Live 12 Suite). AltraPlugHost
+                                        hosts 64-bit <b>VST3</b> plug-ins. Nothing else needs installing; the Visual C++ runtime is built in. Other VST3 hosts may
+                                        load it, but the window features are built around Live. For the screenshot browser, also install
+                                        <a href="../#plugbrowser">PlugBrowser</a> (optional).
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Variants -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="variants">
+
+                                    <h2>The Three Plug-ins</h2>
+
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Plug-in</th><th>Use it for</th></tr>
+                                            <tr><td>AltraPlugHost Instrument</td><td>Hosting an <b>instrument</b>. Live treats it as the track's instrument, on a MIDI track.</td></tr>
+                                            <tr><td>AltraPlugHost FX</td><td>Hosting an <b>effect</b>, on an audio or MIDI track, anywhere in the device chain.</td></tr>
+                                            <tr><td>AltraPlugHost Receiver</td><td>Passing on <b>one MIDI channel</b> of a hosted plug-in's MIDI output, for recording it on its own track. See <a href="#receiver">Multi-channel MIDI</a>.</td></tr>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        There are two hosting variants because Live keeps instruments and effects in different slots. Either one can technically
+                                        host either kind of plug-in, but use the Instrument variant for instruments so Live treats the track normally: the FX variant
+                                        on a MIDI track sits after an empty instrument slot.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Quick start -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="quickstart">
+
+                                    <h2>Quick Start</h2>
+
+                                    <ol class="ProductFeatures">
+                                        <li>Drop <b>AltraPlugHost Instrument</b> on a MIDI track (or <b>AltraPlugHost FX</b> on an audio or MIDI track, for an effect) and open its window.</li>
+                                        <li>Click <b>Browse</b> and pick a plug-in.</li>
+                                        <li>Use it as normal. Close and reopen the window as often as you like: after the first time, it's instant.</li>
+                                    </ol>
+                                    <p>
+                                        Live's window title shows the hosted plug-in and the track (<i>Kontakt 8/Strings</i>, for example), not AltraPlugHost.
+                                        To see the hosted plug-in's name on the device in Live's device view too, put AltraPlugHost in an Instrument or Audio
+                                        Effect Rack and rename the rack: a VST3 plug-in can't change the device title Live shows.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Window -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="window">
+
+                                    <h2>The Window &amp; Toolbar</h2>
+
+                                    <p>
+                                        AltraPlugHost's window in Live is the hosted plug-in's window with a thin toolbar on top. The window sizes itself to the
+                                        plug-in, follows it when the plug-in resizes, and always opens fully on screen.
+                                    </p>
+
+                                    <a href="images/altraplughost-toolbar.png" class="ProductThumb" target="_blank" title="Click to enlarge">
+                                        <img src="images/altraplughost-toolbar.png" alt="Arturia Mini V hosted in AltraPlugHost, with the toolbar's Browse, collapse arrows and menu circled" />
+                                    </a>
+                                    <div class="ProductThumbHint">A hosted plug-in with AltraPlugHost's toolbar on top: Browse, the three collapse arrows and the menu (circled). Live's title shows the plug-in and track. Click to enlarge</div>
+
+                                    <div style="padding-top:12px;"></div>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Control</th><th>What it does</th></tr>
+                                            <tr><td>Track colour</td><td>A swatch in the track's colour, on the left.</td></tr>
+                                            <tr><td>Info area</td><td>Hover over the empty part of the toolbar, left of Browse, to see the hosted plug-in's <b>latency</b> and how many of its parameters are <b>automatable</b> (and how many don't fit, if it has more than 4096).</td></tr>
+                                            <tr><td>Browse</td><td>Opens the <a href="#browser">plug-in browser</a> to load a plug-in, or change the one loaded.</td></tr>
+                                            <tr><td>&uarr; &darr; &larr;</td><td><a href="#collapse">Collapse</a> the window to a bar: into a row along the top of the screen, along the bottom, or as a floating bar.</td></tr>
+                                            <tr><td>&#9776; (menu)</td><td><b>Slim collapsed bar</b> (on by default): collapsed bars have no Windows title bar, just the bar itself.</td></tr>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        Slow work, loading a plug-in or building its window the first time, shows <i>Loading&hellip;</i> or <i>Opening&hellip;</i>
+                                        and a wait cursor first. Live still freezes for that one-time cost, because plug-in windows have to be built on Live's
+                                        interface thread.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Collapse -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="collapse">
+
+                                    <h2>Collapsing Windows</h2>
+
+                                    <p>
+                                        Big plug-in windows cover the arrangement. Collapsing shrinks one to a small bar that keeps the plug-in a click away,
+                                        without closing it. The bar shows the track colour, the plug-in and track names, <b>Restore</b>, and a close cross (which
+                                        closes the window as Live's own close button does; the plug-in keeps running).
+                                    </p>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Button</th><th>Where the bar goes</th></tr>
+                                            <tr><td>&uarr; Up arrow</td><td>Snaps into a row along the top of the screen.</td></tr>
+                                            <tr><td>&darr; Down arrow</td><td>Snaps into a row along the bottom of the screen.</td></tr>
+                                            <tr><td>&larr; Left arrow</td><td>A floating bar that remembers where you put it.</td></tr>
+                                        </table>
+                                    </div>
+
+                                    <a href="images/altraplughost-collapsed-top.png" class="ProductThumb" target="_blank" title="Click to enlarge">
+                                        <img src="images/altraplughost-collapsed-top.png" alt="Four collapsed AltraPlugHost bars in a row along the top of the screen, above Live" />
+                                    </a>
+                                    <div class="ProductThumbHint">Four plug-ins collapsed into a row along the top of the screen (up arrow), each with its track colour. Click to enlarge</div>
+
+                                    <a href="images/altraplughost-collapsed-bottom.png" class="ProductThumb" target="_blank" title="Click to enlarge" style="margin-top:14px;">
+                                        <img src="images/altraplughost-collapsed-bottom.png" alt="Four collapsed AltraPlugHost bars in a row along the bottom of the screen, below Live's device view" />
+                                    </a>
+                                    <div class="ProductThumbHint">The same plug-ins collapsed into a row along the bottom (down arrow). Click to enlarge</div>
+
+                                    <div style="padding-top:12px;"></div>
+                                    <ul class="ProductFeatures">
+                                        <li>Several collapsed plug-ins line up side by side in the row, instruments and effects together. Restoring one, or dragging it away, frees its place.</li>
+                                        <li>With <b>Slim collapsed bar</b> on, drag the bar by its background to move it.</li>
+                                        <li><b>Restore</b> brings the plug-in back instantly, at the position the expanded window had. Expanded and collapsed positions are each remembered with the Set.</li>
+                                        <li>Opening a closed window always opens it expanded and fully on screen, even if it was closed while collapsed.</li>
+                                    </ul>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Browser -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="browser">
+
+                                    <h2>Choosing a Plug-in</h2>
+
+                                    <h3>With PlugBrowser: the screenshot browser</h3>
+                                    <p>
+                                        If <a href="../#plugbrowser">PlugBrowser</a> has scanned your plug-ins, <b>Browse</b> opens a grid with a screenshot of each
+                                        one, inside AltraPlugHost's window. Search by name, vendor or category, and filter by type (instruments, effects or all;
+                                        it starts on the kind that suits the variant), vendor and category. Select a plug-in and click <b>Load</b>, or double-click
+                                        it. <b>Browse files&hellip;</b> picks any <code>.vst3</code> file instead, and <b>Close</b> goes back to the plug-in.
+                                    </p>
+                                    <p>
+                                        Why PlugBrowser: scanning a plug-in means loading it, and a plug-in that crashes or hangs while being scanned inside Live
+                                        would take Live down with it. PlugBrowser scans in separate processes, so a bad plug-in only costs one entry. It also
+                                        records which plug-ins failed, and AltraPlugHost marks those with an orange <b>!</b> badge: such failures are often
+                                        intermittent, so they're still listed. The footer says when the catalog was made; if a plug-in is missing, rescan in
+                                        PlugBrowser.
+                                    </p>
+
+                                    <h3>Without PlugBrowser</h3>
+                                    <p>
+                                        Browse shows a menu of the plug-ins in the standard VST3 folders, plus <b>Browse&hellip;</b> for picking any
+                                        <code>.vst3</code> file. A file holding several plug-ins asks which one to load.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Automation -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="automation">
+
+                                    <h2>Automation</h2>
+
+                                    <p>
+                                        A VST3 plug-in tells Live its list of parameters once, when it loads, so AltraPlugHost can't simply take on the hosted
+                                        plug-in's list. Instead it has <b>4096 parameter slots</b>. When a plug-in loads, its automatable parameters are assigned to
+                                        the slots in order, and each slot takes its parameter's name, unit, value text and default. Live renames the slots at once.
+                                    </p>
+                                    <ul class="ProductFeatures">
+                                        <li><b>Record</b> automation by turning knobs in the plug-in's own window, as with any plug-in.</li>
+                                        <li><b>Playback</b> and Live's <b>Configure</b> work as usual.</li>
+                                        <li>Like any plug-in with this many parameters, Live's automation chooser only lists the parameters added with Configure, plus the last one touched. Unused slots never show.</li>
+                                        <li>4096 covers the plug-ins tested, including Kontakt 8 and Pigments. A plug-in with more gets only its first 4096; the toolbar's tooltip tells you.</li>
+                                    </ul>
+                                    <div class="ManualNote">
+                                        Slots follow the hosted plug-in's parameter order. If you <b>switch to a different plug-in</b>, existing automation lanes stay
+                                        and control whatever the new plug-in has in those slots. Clear or redo the automation after switching.
+                                    </div>
+                                    <p>
+                                        MIDI CC from the track reaches the hosted plug-in as ordinary MIDI, so MIDI-learn inside the plug-in works too.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ State -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="state">
+
+                                    <h2>Saving, Latency &amp; MIDI</h2>
+
+                                    <ul class="ProductFeatures">
+                                        <li><b>State</b>: the hosted plug-in and its full settings are saved with the Live Set and restored when it loads, along with the window positions.</li>
+                                        <li><b>Missing plug-ins</b>: if a hosted plug-in can't be found when the Set opens, AltraPlugHost shows <i>Missing: &lt;name&gt;</i> and keeps its saved settings, so saving the Set doesn't lose them. They're kept until you load another plug-in.</li>
+                                        <li><b>Latency</b>: the hosted plug-in's latency is reported to Live, so delay compensation works. A linear-phase EQ hosted in AltraPlugHost nulls against the same EQ loaded directly.</li>
+                                        <li><b>Audio and MIDI</b> pass through to the hosted plug-in, and its MIDI output is passed on to Live, so another track can take MIDI from it.</li>
+                                    </ul>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Receiver -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="receiver">
+
+                                    <h2>Multi-channel MIDI</h2>
+                                    <div class="ProductTagline">
+                                        Record each MIDI channel of a multi-channel plug-in on its own track, with AltraPlugHost Receiver.
+                                    </div>
+
+                                    <p>
+                                        Every AltraPlugHost publishes its hosted plug-in's MIDI output, channels intact, to any receivers that want it. A receiver
+                                        picks one AltraPlugHost and one channel, and outputs only that channel's notes and CCs. A recording track then takes its
+                                        MIDI from the receiver.
+                                    </p>
+
+                                    <h3>Setting up one channel</h3>
+                                    <ol class="ProductFeatures">
+                                        <li><b>Track A</b>: AltraPlugHost Instrument hosting the multi-channel plug-in (Maschine, for example, with each group sending on its own channel).</li>
+                                        <li><b>Receiver track</b>: a MIDI track with <b>AltraPlugHost Receiver</b>. In its window, pick track A's AltraPlugHost (listed as <i>plug-in / track</i>) and a channel. Set this track's <b>MIDI From</b> to track A, and its monitoring to <b>In</b>.</li>
+                                        <li><b>Recording track</b>: a MIDI track with <b>MIDI From</b> set to the receiver track (and the receiver in the sub-menu), with whatever instrument you want. Arm it and record.</li>
+                                    </ol>
+                                    <div class="ManualNote">
+                                        Setting the receiver track's <b>MIDI From</b> to track A matters even though the receiver ignores that MIDI: it makes Live
+                                        process track A first, so the receiver gets the notes in the same audio block. If you forget, the receiver shows an orange
+                                        warning that its MIDI arrives one block late.
+                                    </div>
+
+                                    <h3>Several channels on one track</h3>
+                                    <p>
+                                        Receivers can share a track. Put an <b>Instrument Rack</b> on the receiver track, show its chain list, and drop a receiver
+                                        into each chain, one per channel. The recording tracks' <b>MIDI From</b> then lists each receiver in the rack's sub-menu.
+                                        Set the rack track's MIDI From to track A, as above.
+                                    </p>
+
+                                    <h3>Good to know</h3>
+                                    <ul class="ProductFeatures">
+                                        <li>The receiver remembers its source and channel with the Set and reconnects when the Set loads. A duplicated AltraPlugHost track counts as a new source.</li>
+                                        <li>Changing the channel or source, or losing the source, ends any notes the receiver was holding, so nothing hangs.</li>
+                                        <li>CCs go through unchanged. How smooth a recorded controller is depends on how often the plug-in sends it: Maschine, for example, sends a controller value at most every 1/16 note at 120 BPM.</li>
+                                    </ul>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ How -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="how">
+
+                                    <h2>How It Works</h2>
+
+                                    <p>
+                                        <b>Keeping windows alive.</b> The hosted plug-in's window belongs to AltraPlugHost's processor, the part that lives as
+                                        long as the device is on the track, not to its window in Live. While Live's window is open, the plug-in's window is docked
+                                        inside it. Just before Live destroys that window, the plug-in's window is moved into a hidden window of AltraPlugHost's
+                                        own. Moving a plug-in's window only changes which window it sits in; the plug-in isn't told, so nothing is rebuilt. It's
+                                        destroyed only when you delete the device or the track, or close the Set.
+                                    </p>
+                                    <p>
+                                        <b>Why not Max for Live?</b> A Max device can host plug-ins, but it can't hide a plug-in window without destroying it, its
+                                        parameters reach Live only through a fixed set of slots, it doesn't report the plug-in's latency to Live, and it adds latency
+                                        and CPU of its own. A VST3 that hosts VST3s keeps delay compensation, full state saving and automation.
+                                    </p>
+                                    <p>
+                                        <b>Multi-channel MIDI.</b> Each AltraPlugHost writes its hosted plug-in's MIDI output into shared memory inside Live's
+                                        process. Receivers read it at their own pace, keep their one channel, and send note-offs when they change channel or lose
+                                        their source. Nothing goes through Live's MIDI routing, which is why the channels survive.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Tips -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="tips">
+
+                                    <h2>Tips &amp; Known Limits</h2>
+
+                                    <ul class="ProductFeatures">
+                                        <li><b>The first open is still slow.</b> That's the plug-in building its window, and it has to happen once per device. Every open after it is instant.</li>
+                                        <li><b>A receiver shows an orange warning.</b> Set its track's MIDI From to the AltraPlugHost track it listens to.</li>
+                                        <li><b>Plug-ins don't show in Live.</b> Check the <code>.vst3</code> folders are in <code>C:\Program Files\Common Files\VST3</code> and rescan in Live's Plug-Ins settings.</li>
+                                        <li><b>Live hangs on exit with Kontakt 8 loaded.</b> This happens without AltraPlugHost too: it's a bug in Kontakt 8 (Native Instruments' shared library), which AltraPlugHost can't fix. End the hung Live in Task Manager.</li>
+                                        <li><b>Uneven CC recordings from Maschine.</b> Stray values from other groups on channel 1 are in Maschine's own output, not added by AltraPlugHost.</li>
+                                    </ul>
+
+                                    <h3>Known limits</h3>
+                                    <ul class="ProductFeatures">
+                                        <li>Windows only for now.</li>
+                                        <li>Only the hosted plug-in's main stereo input and output are connected: no sidechain or multi-output yet.</li>
+                                        <li>Automation slots aren't remapped when you switch plug-ins (see <a href="#automation">Automation</a>), and plug-ins with more than 4096 automatable parameters get only the first 4096.</li>
+                                        <li>The window can't be resized by dragging: it follows the plug-in's size.</li>
+                                    </ul>
+
+                                    <div class="ProductDownload">
+                                        <a href="https://github.com/Bezmont/AltraPlugHost/releases/latest" class="DownloadButton" target="_blank">Download AltraPlugHost</a>
+                                        <div class="ProductRequirements">
+                                            Free for Ableton Live on Windows 10 or 11 (64-bit). The download isn't code-signed.
+                                        </div>
+                                        <div class="ProductLinks">
+                                            <a href="https://github.com/Bezmont/AltraPlugHost" target="_blank">Source code (AGPLv3)</a>
+                                            &middot;
+                                            <a href="https://github.com/Bezmont/AltraPlugHost/issues" target="_blank">Report a problem</a>
+                                            &middot;
+                                            <a href="../">More Jezric Software</a>
+                                        </div>
+                                    </div>
+
+                                    <p style="font-size:9pt;color:#aab6c2;padding-top:12px;">
+                                        VST is a registered trademark of Steinberg Media Technologies GmbH. Ableton Live, Maschine, Kontakt and Komplete Kontrol
+                                        are trademarks of their respective owners; AltraPlugHost isn't affiliated with them.
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </center>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div id="imageOverlay" class="ImageOverlay" title="Click to close">
+        <img id="imageOverlayImg" alt="" />
+    </div>
+
+
+    <script src="../../scripts/jquery-3.3.1.js"></script>
+
+    <script src="../../scripts/bootstrap.js"></script>
+
+    <script language="javascript">
+
+
+            $(document).ready(function () {
+                SetMainTable();
+
+                $('.ProductThumb').click(function (e) {
+                    e.preventDefault();
+                    $('#imageOverlayImg').attr('src', $(this).attr('href')).attr('alt', $(this).find('img').attr('alt'));
+                    $('#imageOverlay').fadeIn(150);
+                });
+
+                $('#imageOverlay').click(function () {
+                    $(this).fadeOut(150);
+                });
+
+                $(document).keydown(function (e) {
+                    if (e.key === 'Escape' || e.keyCode === 27) {
+                        $('#imageOverlay').fadeOut(150);
+                    }
+                });
+            });
+
+            $(window).resize(function () {
+                SetMainTable();
+            });
+
+
+            function SetMainTable()
+            {
+                if ($(window).width() >= Number(800))
+                {
+                    $(mainContentTable).width(750);
+                }
+                else
+                {
+                    $(mainContentTable).width(300);
+                }
+            }
+
+    </script>
+
+</body>
+</html>

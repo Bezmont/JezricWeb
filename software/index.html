@@ -18,6 +18,11 @@
 
                         <table id="mainContentTable">
                             <tr>
+                                <td valign="top" style="text-align:right;padding-bottom:6px;">
+                                    <a href="../index.html" style="color:#c8d3dd;text-decoration:none;">...back to Jezric</a>
+                                </td>
+                            </tr>
+                            <tr>
                                 <td style="border-top:solid 1px Gray;padding-bottom:30px;">
 
                                     <center><h1>Jezric Software</h1></center>
@@ -25,7 +30,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td class="ProductSection" id="plugbrowser">
+                                <td class="ProductSection" id="contents">
+
+                                    <ul class="SoftwareToc">
+                                        <li><a href="#plugbrowser">PlugBrowser</a>: a browsable, searchable catalog of every audio plugin on your PC, with a picture of each one's interface.</li>
+                                        <li><a href="#altraplughost">AltraPlugHost</a>: hosts plugins in Ableton Live so heavy plugin windows reopen instantly, and splits multi-channel MIDI for recording.</li>
+                                        <li><a href="#talea">Talea</a>: a 16-track Euclidean and step sequencer, for VCV Rack and as Max for Live devices for Ableton Live.</li>
+                                        <li><a href="#netplughost">NetPlugHost</a>: a VST3 plugin host library for .NET developers on Windows.</li>
+                                    </ul>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="plugbrowser">
 
                                     <h2>PlugBrowser</h2>
                                     <div class="ProductTagline">A browsable, searchable catalog of every audio plugin (VST) installed on your PC, with a picture of each one's interface. 
@@ -61,6 +78,132 @@
                                             <a href="https://github.com/Bezmont/PlugBrowser/releases" target="_blank">All releases</a>
                                             &middot;
                                             <a href="https://github.com/Bezmont/PlugBrowser" target="_blank">Source code (GPLv3)</a>
+                                        </div>
+                                    </div>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="altraplughost">
+
+                                    <h2>AltraPlugHost</h2>
+                                    <div class="ProductTagline">A VST3 plug-in host for Ableton Live on Windows that keeps heavy plug-in windows alive, so reopening them is instant,
+                                        and splits multi-channel MIDI so each channel can be recorded on its own track.</div>
+
+                                    <a href="altraplughost/images/altraplughost-browser.png" class="ProductThumb" target="_blank" title="Click to enlarge">
+                                        <img src="altraplughost/images/altraplughost-browser.png" alt="AltraPlugHost's plug-in browser in Live: a grid of plug-in screenshots with search and filters" />
+                                    </a>
+                                    <div class="ProductThumbHint">Choosing a plug-in in AltraPlugHost's browser. Click to enlarge</div>
+
+                                    <p style="padding-top:12px;">
+                                        Some plug-ins (Komplete Kontrol, Kontakt, big synths) take seconds to open their window, and Live freezes while they do.
+                                        Live destroys a plug-in's window every time you close it, so you pay that cost again on every reopen. AltraPlugHost is a
+                                        plug-in that hosts another plug-in: when you close its window in Live, the hosted plug-in's window is set aside instead
+                                        of destroyed, and reopening it is instant.
+                                    </p>
+
+                                    <ul class="ProductFeatures">
+                                        <li><b>Instant reopening</b>: the hosted plug-in's window is built once and then kept.</li>
+                                        <li><b>Behaves like the plug-in itself</b>: audio and MIDI pass through, latency is reported for delay compensation, state is saved with the Set, and 4096 automation slots carry the hosted plug-in's parameter names.</li>
+                                        <li><b>Collapse</b> a window to a slim bar, snapped into a row along the top or bottom of the screen, or left floating.</li>
+                                        <li><b>Screenshot browser</b> for picking plug-ins, built on <a href="#plugbrowser">PlugBrowser</a>'s catalog.</li>
+                                        <li><b>AltraPlugHost Receiver</b>: record each MIDI channel of a multi-channel plug-in (Maschine, for example) on its own track, which Live can't do on its own.</li>
+                                    </ul>
+
+                                    <div class="ProductDownload">
+                                        <a href="https://github.com/Bezmont/AltraPlugHost/releases/latest" class="DownloadButton" target="_blank">Download AltraPlugHost</a>
+                                        <div class="ProductRequirements">
+                                            Free for Ableton Live on Windows 10 or 11 (64-bit), hosting 64-bit VST3 plug-ins. Copy the three <code>.vst3</code> folders into
+                                            <code>C:\Program Files\Common Files\VST3</code> and rescan plug-ins in Live.
+                                        </div>
+                                        <div class="ProductLinks">
+                                            <a href="altraplughost/">User guide</a>
+                                            &middot;
+                                            <a href="https://github.com/Bezmont/AltraPlugHost/releases" target="_blank">All releases</a>
+                                            &middot;
+                                            <a href="https://github.com/Bezmont/AltraPlugHost" target="_blank">Source code (AGPLv3)</a>
+                                        </div>
+                                    </div>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="talea">
+
+                                    <h2>Talea</h2>
+                                    <div class="ProductTagline">A 16-track multi-mode sequencer: Euclidean rhythms and step sequences with chords, note repeats, grooves, phrases,
+                                        randomness, cycles, sixteen patterns and a song mode. Available as a module for VCV Rack and as a pair of Max for Live devices for Ableton Live.</div>
+
+                                    <p>
+                                        Every track is either a Euclidean / algorithmic sequencer that spreads pulses over its steps and plays a note pool,
+                                        or a plain step sequencer where every step has its own chord, velocity and gate. Tracks can have different step counts,
+                                        step lengths and loop lengths, so they drift against each other and make long, evolving patterns. Both versions run the
+                                        same sequencing engine, so a pattern plays the same way in Rack and in Live.
+                                    </p>
+
+                                    <ul class="ProductFeatures">
+                                        <li><b>16 tracks</b> of up to 64 steps each, in <b>EUCLID</b> or <b>SEQ</b> mode.</li>
+                                        <li><b>Chords</b> of up to 8 notes, voiced, arpeggiated and kept in a scale, plus <b>phrases</b> that move the notes over time.</li>
+                                        <li><b>Note repeats</b>, <b>grooves</b>, swing, probability and per-parameter <b>randomness</b>.</li>
+                                        <li><b>Step locks</b>, and <b>cycles</b>: up to 8 variations of a track played in turn.</li>
+                                        <li><b>16 patterns</b>, chains, a <b>song mode</b>, and <b>Temp</b> for edits you can throw away.</li>
+                                        <li><b>Recording</b> from a keyboard, live or step by step, and <b>CC tracks</b> that send controller values.</li>
+                                    </ul>
+
+                                    <h3 style="padding-top:12px;padding-bottom:8px;">For VCV Rack</h3>
+
+                                    <a href="talea/images/talea-main.png" class="ProductThumb" target="_blank" title="Click to enlarge">
+                                        <img src="talea/images/talea-main.png" alt="The Talea module with its IN and OUT expanders in VCV Rack" />
+                                    </a>
+                                    <div class="ProductThumbHint">Talea IN, Talea and Talea OUT in VCV Rack. Click to enlarge</div>
+
+                                    <p style="padding-top:12px;">
+                                        One module with every control on its panel and a large display, plus two expanders: <b>Talea OUT</b> gives every track
+                                        its own polyphonic Pitch, Gate and Velocity jacks, and <b>Talea IN</b> adds CV control of the parameters, patterns, mutes
+                                        and Temp. It also sends MIDI, with a channel per track and MIDI clock.
+                                    </p>
+
+                                    <div class="ProductDownload">
+                                        <a href="https://library.vcvrack.com/?query=&brand=Jezric" class="DownloadButton" target="_blank">Get Talea in the VCV Library</a>
+                                        <div class="ProductRequirements">
+                                            Free for VCV Rack 2 on Windows, macOS and Linux. Install it from Rack's Library menu.
+                                        </div>
+                                        <div class="ProductLinks">
+                                            <a href="talea/">User manual (VCV Rack)</a>
+                                            &middot;
+                                            <a href="https://github.com/Bezmont/Talea" target="_blank">Source code (GPLv3)</a>
+                                        </div>
+                                    </div>
+
+                                    <h3 style="padding-top:28px;padding-bottom:8px;">For Ableton Live (Max for Live)</h3>
+
+                                    <a href="talea/images/talea-m4l-device.png" class="ProductThumb" target="_blank" title="Click to enlarge">
+                                        <img src="talea/images/talea-m4l-device.png" alt="The Talea Sequencer device in Ableton Live, showing its dials and the PHRASE page" />
+                                    </a>
+                                    <div class="ProductThumbHint">The Talea Sequencer device in Live. Click to enlarge</div>
+
+                                    <p style="padding-top:12px;">
+                                        Two Max MIDI Effects. The <b>Talea Sequencer</b> goes on any MIDI track and holds the pattern; a <b>Talea Track Receiver</b>
+                                        in front of each instrument plays the tracks you send it. Notes are sent ahead of time and played on Max's high-priority
+                                        scheduler, so they stay on time even while Live's interface is busy. The patterns are saved with the Live set, every
+                                        edit is a step in Live's undo, and the song mode follows Live's timeline.
+                                    </p>
+
+                                    <a href="talea/images/talea-m4l-window.png" class="ProductThumb" target="_blank" title="Click to enlarge">
+                                        <img src="talea/images/talea-m4l-window.png" alt="Talea's floating window, with the panel, the display and a keyboard" />
+                                    </a>
+                                    <div class="ProductThumbHint">The floating window: the whole panel, the display and a keyboard, staying open whichever track you select. Click to enlarge</div>
+
+                                    <div class="ProductDownload" style="padding-top:12px;">
+                                        <a href="https://github.com/Bezmont/Talea/releases" class="DownloadButton" target="_blank">Download Talea for Max for Live</a>
+                                        <div class="ProductRequirements">
+                                            Free for Ableton Live 12 with Max for Live. Unzip the download into a folder of your User Library and keep its files together:
+                                            the devices load their scripts from their own folder.
+                                        </div>
+                                        <div class="ProductLinks">
+                                            <a href="talea/m4l/">User manual (Max for Live)</a>
+                                            &middot;
+                                            <a href="https://github.com/Bezmont/Talea" target="_blank">Source code (GPLv3)</a>
                                         </div>
                                     </div>
 

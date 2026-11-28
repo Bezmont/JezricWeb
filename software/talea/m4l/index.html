@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talea for Max for Live Manual - Jezric Software</title>
+    <link href="../../site.css" rel="stylesheet" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../images/icon_32.ico" />
+    <style>
+        /* Manual-only additions to site.css (the same as the VCV Rack manual's) */
+        .ManualToc {
+            columns: 2;
+            column-gap: 30px;
+            padding-left: 20px;
+            margin-top: 0px;
+        }
+
+        .ManualToc li {
+            padding-bottom: 4px;
+            break-inside: avoid;
+        }
+
+        .ProductSection h3 {
+            padding-top: 18px;
+            padding-bottom: 4px;
+            font-size: 15pt;
+            font-weight: normal;
+            color: #efefef;
+        }
+
+        .ProductSection p {
+            margin-top: 0px;
+        }
+
+        .ManualTableWrap {
+            width: 0;
+            min-width: 100%;
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        .ManualTable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.5pt;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .ManualTable th {
+            background-color: #1b2733;
+            color: #efefef;
+            font-weight: normal;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-variant: small-caps;
+            font-size: 12pt;
+            padding: 6px 8px;
+            border: 1px solid #56697c;
+        }
+
+        .ManualTable td {
+            padding: 6px 8px;
+            border: 1px solid #56697c;
+            vertical-align: top;
+            color: #dfe6ec;
+        }
+
+        .ManualTable td:first-child {
+            white-space: nowrap;
+            color: #efefef;
+        }
+
+        .ManualNote {
+            background-color: #1b2733;
+            border-left: 3px solid #b44b4b;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            color: #d6e2ec;
+        }
+
+        .BackToTop {
+            font-size: 9pt;
+            text-align: right;
+            padding-top: 6px;
+        }
+
+        kbd {
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 9pt;
+            background-color: #1b2733;
+            border: 1px solid #56697c;
+            border-radius: 3px;
+            padding: 0px 4px;
+        }
+    </style>
+</head>
+<body style="background: fixed; background-color: #3d5369; background-image: url(../../images/jezric-background.png); background-position: top left; background-repeat: no-repeat; ">
+
+    <div id="logodiv" class="MainTable" style="padding-top:20px;">
+        <table width="100%">
+            <tr>
+                <td>
+                    <center>
+
+                        <table id="mainContentTable">
+                            <tr>
+                                <td style="border-top:solid 1px Gray;padding-bottom:30px;">
+
+                                    <center><h1>Talea for Max for Live</h1></center>
+                                    <center><div class="ProductTagline" style="padding-bottom:0px;">A 16-track multi-mode sequencer for Ableton Live &middot; User Manual</div></center>
+                                    <center><div class="ProductThumbHint"><a href="../../">&larr; Jezric Software</a> &middot; <a href="../">VCV Rack version manual</a></div></center>
+
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Overview -->
+                            <tr>
+                                <td class="ProductSection" id="top">
+
+                                    <h2>Overview</h2>
+                                    <div class="ProductTagline">
+                                        Sixteen tracks, each either a Euclidean / algorithmic sequencer or a plain step sequencer, with chords, note repeats,
+                                        grooves, phrases, randomness, cycles, sixteen patterns and a song mode, as two Max MIDI Effects for Ableton Live.
+                                    </div>
+
+                                    <a href="../images/talea-m4l-device.png" class="ProductThumb" target="_blank" title="Click to enlarge">
+                                        <img src="../images/talea-m4l-device.png" alt="The Talea Sequencer device in Ableton Live, showing its dials and the PHRASE page" />
+                                    </a>
+                                    <div class="ProductThumbHint">The Talea Sequencer device in Live. Click to enlarge</div>
+
+                                    <p style="padding-top:12px;">
+                                        This is the Max for Live version of the <a href="../">Talea VCV Rack module</a>. It runs the same sequencing engine
+                                        (the Rack module's code, compiled for Max), so tracks, patterns, cycles and randomness behave the same way. What's
+                                        different is how it fits into Live: one <b>Talea Sequencer</b> device holds the whole pattern, and a <b>Talea Track
+                                        Receiver</b> in front of each instrument plays the tracks sent to it. The pads of the Rack panel are replaced by the
+                                        track and pattern buttons and by the display's STEPS page, and the patterns are saved with the Live set.
+                                    </p>
+
+                                    <ul class="ProductFeatures">
+                                        <li><b>16 tracks</b>, each with its own steps (up to 64), step length and loop length, so tracks can drift against each other.</li>
+                                        <li><b>Two modes per track</b>: <b>EUCLID</b> spreads pulses evenly over the steps and plays a note pool; <b>SEQ</b> is a step sequencer where every step has its own chord, velocity and gate.</li>
+                                        <li><b>Chords</b> of up to 8 notes, voiced and arpeggiated, kept in a scale.</li>
+                                        <li><b>Note repeats</b>, <b>grooves</b>, swing, probability and per-parameter <b>randomness</b>.</li>
+                                        <li><b>Step locks</b> and step pools, and <b>cycles</b>: a track can play up to 8 variations of itself in turn.</li>
+                                        <li><b>16 patterns</b>, chains and a <b>song mode</b> laid on Live's timeline, plus <b>Temp</b> for edits you can throw away.</li>
+                                        <li><b>Recording</b> from a keyboard, live or step by step, in SEQ mode.</li>
+                                        <li><b>Channels</b>: any number of tracks can play one instrument, for example a drum rack with each track on its own notes. <b>CC tracks</b> send controller values.</li>
+                                        <li>A <b>floating window</b> with the whole panel and a keyboard, which stays open whichever track you select.</li>
+                                        <li><b>Tight timing</b>: notes are sent ahead and played on Max's high-priority scheduler, so they stay on time while Live's interface is busy.</li>
+                                        <li><b>Info View</b> text for every control, patterns <b>saved with the set</b>, and Live <b>undo</b> for every edit.</li>
+                                    </ul>
+
+                                    <h3>Contents</h3>
+                                    <ol class="ManualToc">
+                                        <li><a href="#setup">Installing &amp; setting up</a></li>
+                                        <li><a href="#concepts">Key ideas</a></li>
+                                        <li><a href="#quickstart">Quick start</a></li>
+                                        <li><a href="#panel">The panel</a></li>
+                                        <li><a href="#buttons">Track &amp; pattern buttons</a></li>
+                                        <li><a href="#dials">The dials</a></li>
+                                        <li><a href="#steps">Steps</a></li>
+                                        <li><a href="#locks">Step locks &amp; step pools</a></li>
+                                        <li><a href="#cycles">Cycles</a></li>
+                                        <li><a href="#display">The display pages</a></li>
+                                        <li><a href="#seq">SEQ mode &amp; recording</a></li>
+                                        <li><a href="#patterns">Patterns, mutes, Temp &amp; song</a></li>
+                                        <li><a href="#copy">Copy, paste &amp; clear</a></li>
+                                        <li><a href="#random">Randomness</a></li>
+                                        <li><a href="#cc">CC tracks</a></li>
+                                        <li><a href="#window">The floating window</a></li>
+                                        <li><a href="#device">Device settings</a></li>
+                                        <li><a href="#receiver">The Track Receiver</a></li>
+                                        <li><a href="#saving">Saving &amp; undo</a></li>
+                                        <li><a href="#tips">Tips &amp; troubleshooting</a></li>
+                                    </ol>
+
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Setup -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="setup">
+
+                                    <h2>Installing &amp; Setting Up</h2>
+
+                                    <h3>Installing</h3>
+                                    <p>
+                                        Download the <i>Talea-M4L</i> zip from the <a href="https://github.com/Bezmont/Talea/releases" target="_blank">releases page</a>
+                                        and unzip it into a folder of its own, for example inside your Live User Library. It holds two devices,
+                                        <b>Talea Sequencer.amxd</b> and <b>Talea Track Receiver.amxd</b>, and the script files they use.
+                                    </p>
+                                    <div class="ManualNote">
+                                        Keep all the files in the zip together in one folder. The devices load their scripts from the folder they are in, so a
+                                        device moved away from them on its own won't work.
+                                    </div>
+
+                                    <h3>The two devices</h3>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Device</th><th>Where it goes</th></tr>
+                                            <tr><td>Talea Sequencer</td><td>One per sequencer, on any MIDI track. It runs the engine, holds the patterns and has the whole user interface. It doesn't need an instrument after it: it sends its notes to the receivers.</td></tr>
+                                            <tr><td>Talea Track Receiver</td><td>On each instrument track, <b>before</b> the instrument. It plays one <b>Channel</b> (1&ndash;16): every Talea track set to that channel.</td></tr>
+                                        </table>
+                                    </div>
+
+                                    <h3>Channels</h3>
+                                    <p>
+                                        Each Talea track has a <b>CHANNEL</b> on the display's <a href="#display">SETUP page</a>. Track <i>n</i> plays on channel
+                                        <i>n</i> until you change it. A receiver set to channel 3 plays every track on channel 3, so one instrument can play
+                                        several tracks: put a drum rack after a receiver and give each drum track the same channel and its own notes. The
+                                        channel is saved in the pattern, so different patterns can route tracks differently.
+                                    </p>
+
+                                    <h3>Instances</h3>
+                                    <p>
+                                        The sequencer and its receivers find each other by <b>Instance</b> (A&ndash;D). A set can hold up to four independent
+                                        sequencers: set each one, and its receivers, to its own instance. The sequencer's Instance is on the
+                                        <a href="#device">DEVICE page</a> (the gear), the receiver's on its panel.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Concepts -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="concepts">
+
+                                    <h2>Key Ideas</h2>
+
+                                    <h3>The edit track</h3>
+                                    <p>
+                                        The row of <b>TRACKS</b> buttons selects the <b>edit track</b> (lit red). The dials, the STEPS board and the display
+                                        pages always show and edit the edit track: when you choose another track, they jump to its settings. Randomness never
+                                        moves a dial.
+                                    </p>
+
+                                    <h3>Track groups</h3>
+                                    <p>
+                                        <kbd>Ctrl</kbd>+click track buttons to group them, or <kbd>Shift</kbd>+click to group a range from the edit track.
+                                        A dial turn then moves every grouped track by the same amount, each kept within its range, and a setting on a display
+                                        page (scale, pool, voicing, phrase, groove, random, setup) goes to every grouped track. Steps, locks and cycles stay on
+                                        the edit track. Grouped tracks light dim red. A plain click selects one track again.
+                                    </p>
+
+                                    <h3>The display</h3>
+                                    <p>
+                                        The right half of the device is a display with a tab for each page: STEPS, CYCLE, SCALE, KEYS, GROOVE, VOICING,
+                                        PHRASE, LOCKS, RANDOM, SONG and SETUP, plus the <b>gear</b> for the device's own settings. Click a tab to open a page,
+                                        then click the options on it. By default the page stays put while you turn dials; turn <i>PAGE LOCK</i> off on the
+                                        DEVICE page and a dial shows its page instead (Pitch opens SCALE, Voicing opens VOICING and so on).
+                                    </p>
+
+                                    <h3>Info View</h3>
+                                    <p>
+                                        Every control, page tab and display row has Info View text. Open Live's Info View (<kbd>Shift</kbd>+<kbd>?</kbd> or the
+                                        <i>?</i> button in Live's lower left) and hover over any part of Talea for a short description of what it does.
+                                    </p>
+
+                                    <h3>Edits land on the next 16th</h3>
+                                    <p>
+                                        Although the sequencer works a few steps ahead, an edit is heard from the next 16th note: Talea goes back to the step
+                                        playing now and works the following steps out again with your change. The same goes for mutes, pattern clicks, undo
+                                        and every display setting.
+                                    </p>
+
+                                    <h3>Modifier clicks</h3>
+                                    <p>
+                                        Every action is a single click. <kbd>Ctrl</kbd>+click (<kbd>Cmd</kbd>+click on the Mac) and <kbd>Shift</kbd>+click select
+                                        several things or act at once, as described for each control. In SEQ mode a right-click (or <kbd>Alt</kbd>+click) on a step
+                                        makes it a rest.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Quick start -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="quickstart">
+
+                                    <h2>Quick Start</h2>
+
+                                    <ol class="ProductFeatures">
+                                        <li>Create a MIDI track and drop <b>Talea Sequencer</b> on it.</li>
+                                        <li>On a track with an instrument (a synth, say), drop <b>Talea Track Receiver</b> in front of the instrument. Leave its Channel at 1 and its Instance at A.</li>
+                                        <li>Press Play in Live. Track 1 is selected and silent, because a new track has no pulses.</li>
+                                        <li>Turn <b>Pulses</b> up: the hits spread out over the 16 steps (the STEPS page shows them). Turn <b>Rotate</b> to shift them.</li>
+                                        <li>Open the <b>KEYS</b> page and click a few keys to build a chord (the track's <b>note pool</b>). Turn <b>Voicing</b> and pick a <b>STYLE</b> on the VOICING page to move the chord around, or set <b>PLAY</b> to <b>MONO</b> there to arpeggiate it.</li>
+                                        <li>Pick a scale on the <b>SCALE</b> page, then turn the <b>Phrase</b> dial to let the notes climb along a phrase.</li>
+                                        <li>Add a second receiver on another instrument with Channel 2, select track 2 and repeat with different <b>Steps</b> and <b>Division</b>. Uneven step counts drift against each other and make long, evolving patterns.</li>
+                                    </ol>
+
+                                    <p>
+                                        For a step sequence instead, open the <b>SETUP</b> page and set <b>MODE</b> to <b>SEQ</b>. Click a step on the STEPS page
+                                        to select it and add its notes on the KEYS page (see <a href="#seq">SEQ mode</a>).
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Panel -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="panel">
+
+                                    <h2>The Panel</h2>
+                                    <div class="ProductTagline">
+                                        The left column holds the switches, the middle the dials, and above them the pattern and track buttons.
+                                    </div>
+
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Control</th><th>What it does</th></tr>
+                                            <tr><td>On (power sign)</td><td>Turns the whole sequencer on or off. Off, it plays nothing: what's sounding ends on the next step. Switched on while Live plays, it starts at Live's next launch quantization boundary (the Quantization menu in Live's control bar), as a clip launched then would. Saved with the set and automatable.</td></tr>
+                                            <tr><td>Window</td><td>Opens or closes the <a href="#window">floating window</a>. Lit while it's open.</td></tr>
+                                            <tr><td>Pin</td><td>Lit (the default): the floating window stays on top of every window. Off: it's an ordinary window that Live covers, and the Window button brings it to the front instead of closing it.</td></tr>
+                                            <tr><td>REC, OVD</td><td>Recording from a keyboard into a SEQ-mode track, and overdub. Dimmed while the edit track isn't in SEQ mode. See <a href="#recording">Recording</a>.</td></tr>
+                                            <tr><td>CPY, PST, CLR</td><td>Copy, paste and clear. See <a href="#copy">Copy, paste &amp; clear</a>.</td></tr>
+                                            <tr><td>MUTE TRACKS</td><td>While on, the track buttons mute tracks instead of selecting them. See <a href="#mutes">Mutes</a>.</td></tr>
+                                            <tr><td>APPLY MUTES</td><td>Applies the staged mute changes at the next mute boundary. Dimmed while nothing is staged.</td></tr>
+                                            <tr><td>TEMP MODE</td><td>While on, every pattern edit is temporary. Click it off to <b>revert</b> them, <kbd>Ctrl</kbd>+click it off to <b>keep</b> them. A Live parameter, so a controller button or automation can hold it. See <a href="#temp">Temp</a>.</td></tr>
+                                        </table>
+                                    </div>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Buttons -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="buttons">
+
+                                    <h2>Track &amp; Pattern Buttons</h2>
+
+                                    <h3>Track buttons</h3>
+                                    <p>
+                                        The <b>TRACKS</b> row selects the edit track. <kbd>Ctrl</kbd>+click adds a track to the group or takes it out,
+                                        <kbd>Shift</kbd>+click groups the range from the edit track, and a plain click ends the group.
+                                    </p>
+                                    <ul class="ProductFeatures">
+                                        <li><b>Red</b>: the edit track. <b>Dim red</b>: grouped. <b>Blue-grey</b>: muted. <b>Dim orange</b>: holds something other than the defaults.</li>
+                                        <li>A <b>white border</b> flashes as the track plays a note, so you can see activity whatever colour the button is.</li>
+                                        <li>With MUTE TRACKS on they mute tracks (see <a href="#mutes">Mutes</a>); with CPY, PST or CLR armed, they copy, paste or clear a track.</li>
+                                    </ul>
+
+                                    <h3>Pattern buttons</h3>
+                                    <p>
+                                        The <b>PATTERNS</b> row holds the 16 pattern slots. <b>Orange</b> is the playing pattern, <b>dim orange</b> a slot holding a
+                                        pattern, dark an empty one.
+                                    </p>
+                                    <ul class="ProductFeatures">
+                                        <li><b>Click</b> queues the pattern: it switches at the <i>PAT SWITCH</i> timing on the DEVICE page (now, beat, bar or end of the pattern), its border blinking white until then. Stopped, it switches at once.</li>
+                                        <li><kbd>Ctrl</kbd>+click adds the pattern to the <b>chain</b>; <kbd>Shift</kbd>+click chains every pattern from the playing one to it. Chained patterns have a white border.</li>
+                                        <li>With CPY, PST or CLR armed, they copy, paste or clear a whole slot.</li>
+                                    </ul>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Dials -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="dials">
+
+                                    <h2>The Dials</h2>
+                                    <div class="ProductTagline">
+                                        The dials set the edit track (or its group, or, in Cycle edit, the selected cycle). With steps selected, they set those steps' locks.
+                                    </div>
+
+                                    <h3>Shape</h3>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Dial</th><th>Range</th><th>What it does</th></tr>
+                                            <tr><td>Steps</td><td>1&ndash;64, default 16</td><td>Number of steps in the track's loop.</td></tr>
+                                            <tr><td>Pulses</td><td>0&ndash;Steps, default 0</td><td>Euclidean hits, spread as evenly as possible over the steps. 0 = silent. A new track starts at 0.</td></tr>
+                                            <tr><td>Rotate</td><td>0&ndash;Steps&minus;1</td><td>Shifts the whole pattern along the steps, hits set by hand included.</td></tr>
+                                            <tr><td>Division</td><td>1/1 to 1/64, triplets, free</td><td>Length of each step as a note value.</td></tr>
+                                            <tr><td>Length</td><td>1/64 to 16 bars, &infin;</td><td>Restarts the track after this long, whatever Steps is. At &infin; (the default) Steps alone sets the loop. Steps it cuts off are drawn faint.</td></tr>
+                                        </table>
+                                    </div>
+
+                                    <h3>Repeats</h3>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Dial</th><th>Range</th><th>What it does</th></tr>
+                                            <tr><td>Repeats</td><td>0&ndash;48, &infin;</td><td>Extra notes after each pulse. At &infin; they continue until the next pulse. <b>Choke</b> (the next pulse cuts them) or <b>Tail</b> (bursts overlap) is set on the SETUP page.</td></tr>
+                                            <tr><td>Ramp</td><td>&plusmn;100 %</td><td>Velocity across the repeats. Right: builds up to Velocity. Left: fades down from it.</td></tr>
+                                            <tr><td>Time</td><td>1 to 1/64, dotted and triplet</td><td>Spacing between repeats, always a note value.</td></tr>
+                                            <tr><td>Pace</td><td>&plusmn;, centre = even</td><td>Right: the repeats slow down. Left: they speed up.</td></tr>
+                                        </table>
+                                    </div>
+
+                                    <h3>Groove</h3>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Dial</th><th>Range</th><th>What it does</th></tr>
+                                            <tr><td>Velocity</td><td>0&ndash;127, default 100</td><td>Base velocity of the track's notes. On a CC track, the value sent.</td></tr>
+                                            <tr><td>Prob</td><td>&plusmn;, centre = always</td><td>Chance notes play. Right: any note can skip, repeats included. Left: pulses only (a skipped pulse skips its repeats). The same notes skip on every pass; shift which ones on the RANDOM page.</td></tr>
+                                            <tr><td>Sustain</td><td>0&ndash;100 %</td><td>Note length: 50 % = one step, 100 % = two (notes overlap and retrigger).</td></tr>
+                                            <tr><td>Accent</td><td>0&ndash;100 %</td><td>Velocity variation around Velocity, shaped by the groove chosen on the GROOVE page.</td></tr>
+                                            <tr><td>Timing</td><td>&plusmn;, centre = straight</td><td>Swing: every second step later (right) or earlier (left). The subdivision is on the GROOVE page.</td></tr>
+                                            <tr><td>Delay</td><td>&plusmn;1 step</td><td>Moves the whole track later (right) or earlier (left).</td></tr>
+                                        </table>
+                                    </div>
+
+                                    <h3>Tonal</h3>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Dial</th><th>Range</th><th>What it does</th></tr>
+                                            <tr><td>Pitch</td><td>&plusmn;4 octaves</td><td>Transposes the note pool in semitones, snapped to the scale, so with a scale some positions give the same notes.</td></tr>
+                                            <tr><td>Voicing</td><td>0&ndash;16</td><td>How far the Style moves the chord: each position takes the lowest note up an octave (or the highest down). Style is on the VOICING page.</td></tr>
+                                            <tr><td>Phrase</td><td>0&ndash;48 semitones</td><td>Adds up to this many semitones above the pool, following the phrase over its length, snapped to the scale. The phrase's shape is on the PHRASE page. (The Rack module calls this dial Range.)</td></tr>
+                                        </table>
+                                    </div>
+
+                                    <p>
+                                        The Random knobs of the Rack module (Variance and Rate) are on the <a href="#random">RANDOM page</a>, and its Harmony knob
+                                        isn't in this version yet. With <b>CPY</b> or <b>CLR</b> armed, clicking a dial copies or resets that one parameter instead
+                                        of turning it. A copied value pastes onto track buttons and cycles.
+                                    </p>
+                                    <div class="ManualNote">
+                                        The dials' values belong to the pattern, so they are saved and undone with it, not as Live parameters of their own. That
+                                        also means they can't be automated or mapped to a controller.
+                                    </div>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Steps -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="steps">
+
+                                    <h2>Steps</h2>
+
+                                    <p>
+                                        The <b>STEPS</b> page shows the edit track at a glance: an info line with its steps, pulses, rotation, division and length,
+                                        and its steps, 16 to a row. Orange is a hit, white the playing step, faint a step cut off by Length, and a light-blue bar
+                                        along a step's bottom marks locks.
+                                    </p>
+                                    <ul class="ProductFeatures">
+                                        <li><b>Click</b> a step to turn its hit on or off. These edits stay put when you change Pulses.</li>
+                                        <li><kbd>Ctrl</kbd>+click selects steps for <a href="#locks">step locks</a> (they light blue).</li>
+                                        <li>In <a href="#seq">SEQ mode</a>, a click selects a step (green) for the KEYS page, and a right-click or <kbd>Alt</kbd>+click makes it a rest.</li>
+                                        <li>With more than 16 steps, <b>PAGE</b> picks which 16 the board shows and edits, and <b>FOLLOW</b> keeps the playing page in view.</li>
+                                        <li>With several <a href="#cycles">cycles</a>, the board shows the step page you edit, then a lane per cycle showing how each one plays (white while playing, blue-grey when muted).</li>
+                                    </ul>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Locks -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="locks">
+
+                                    <h2>Step Locks &amp; Step Pools</h2>
+
+                                    <p>
+                                        <kbd>Ctrl</kbd>+click steps on the STEPS page (or on the LOCKS page's step row) to select them. While steps are selected,
+                                        the dials show the first selected step's value, and turning a dial writes that value as a <b>lock</b> on every selected
+                                        step. These can be locked: Repeats, Ramp, Time, Pace, Velocity, Prob, Sustain, Accent, Timing, Delay, Pitch, Voicing and
+                                        Phrase. Steps, Pulses, Rotate, Division and Length set the loop, so they can't be locked and their dials dim. While steps
+                                        are selected, the LOCKS tab's blue frame blinks.
+                                    </p>
+                                    <p>
+                                        The <b>LOCKS</b> page shows a lane for each locked parameter (up to 6 at a time; <b>LANES</b> picks the group when there
+                                        are more). Click or drag in a lane to set a step's lock, and <kbd>Ctrl</kbd>+click to remove it. <b>SELECT</b> has
+                                        <b>NONE</b> (end the selection), <b>PAGE</b> (select the page's steps) and <b>CLEAR LOCKS</b> (remove the selected steps'
+                                        locks). A locked step plays its lock on its pulse and its repeats; randomness still applies on top.
+                                    </p>
+                                    <p>
+                                        With steps selected, the <b>KEYS</b> page edits a <b>step pool</b>: the selected steps get their own chord or note instead
+                                        of the track's pool, shown in blue (Pitch, Voicing, Style and Phrase still apply). <b>TRACK POOL</b> on the KEYS page removes
+                                        it again. Steps with their own pool are marked on the LOCKS page's last lane, POOL.
+                                    </p>
+                                    <p>
+                                        Outside Cycle edit, locks belong to the track and every cycle plays them; in Cycle edit they go to the edited cycle only.
+                                        Choosing another edit track, MUTE TRACKS, a pattern switch or Cycle edit ends the selection.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Cycles -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="cycles">
+
+                                    <h2>Cycles</h2>
+
+                                    <p>
+                                        A track can have up to 8 <b>cycles</b>. Each time the track finishes a loop (its Length, or one pass of its Steps), it
+                                        moves on to its next cycle. A cycle starts out identical to the track. Give it changes of its own and the track plays a
+                                        different variation each time round, for example a fill on every fourth bar. All of the cycle controls are on the
+                                        <b>CYCLE</b> page:
+                                    </p>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Row</th><th>What it does</th></tr>
+                                            <tr><td>COUNT</td><td>How many cycles the track has (1&ndash;8).</td></tr>
+                                            <tr><td>CYCLE</td><td>The cycle being edited. Clicking one past the last adds cycles. <i>3*</i> has changes of its own, <i>(3)</i> is muted, and a bar under a number marks the cycle playing.</td></tr>
+                                            <tr><td>EDIT</td><td><b>Cycle edit</b>. On: the dials and steps edit the selected cycle, and only that cycle plays. LOCKS, SCALE, KEYS, PHRASE and RANDOM edit the cycle's own locks, scale, pool, phrase and random amounts, and SETUP's MODE becomes CYC MODE. The CYCLE tab's red frame blinks on every page while it's on.</td></tr>
+                                            <tr><td>MUTE</td><td>Mutes the selected cycle: the track is silent while it plays.</td></tr>
+                                            <tr><td>CLEAR</td><td>Removes the selected cycle's own changes: ALL of them, HITS (its step edits), or one item (locks, scale, sequence, mode, a parameter, or a random amount, listed by name).</td></tr>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        With Cycle edit off, turning a dial moves the track and every cycle's own value together, so the variations keep their
+                                        differences. On the STEPS page, each cycle has a lane showing how it plays; in Cycle edit, click a lane's label to edit
+                                        that cycle.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Display pages -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="display">
+
+                                    <h2>The Display Pages</h2>
+
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Page</th><th>What's on it</th></tr>
+                                            <tr><td>STEPS</td><td>The edit track's info line and its steps, clicked as described in <a href="#steps">Steps</a>. A lane per cycle when it has several; PAGE and FOLLOW with more than 16 steps.</td></tr>
+                                            <tr><td>CYCLE</td><td>COUNT, CYCLE, EDIT, MUTE and CLEAR for the track's <a href="#cycles">cycles</a>, and a line saying which cycle plays.</td></tr>
+                                            <tr><td>SCALE</td><td><b>SCALE</b> (a menu) and <b>ROOT</b>, and the scale's notes on one octave. Click a note there to add it to or remove it from the scale, which then becomes the <b>User</b> scale.</td></tr>
+                                            <tr><td>KEYS</td><td>A 4-octave keyboard (<b>OCTAVE</b> &lt; &gt; shifts it). Click keys to build the track's note pool (up to 8 notes; keys outside the scale are greyed). The root is marked, and a key lights as its note starts. With steps selected it edits their step pool, and in SEQ mode the selected step's chord (<b>REST</b> makes it a rest).</td></tr>
+                                            <tr><td>GROOVE</td><td><b>GROOVE</b>: the Accent shape, either a one-bar percussion pattern (Agogo, Timbales, Congas, Bongo) or a waveform (Saw, Tri, Sine, Pulse) over a length in <b>BARS</b>. <b>SWING</b>: the subdivision Timing swings (every second unit of 1, 2 or 4 steps). <b>SYNC</b>: BARS runs on pattern time, LOOP restarts with the track's loop. The shape is drawn below with a playhead.</td></tr>
+                                            <tr><td>VOICING</td><td><b>STYLE</b>: the path through the Voicing positions (Fixed, Ramp, Climb, Up/Down, Climb Up/Down). <b>PLAY</b>: POLY chords or MONO arpeggio. <b>VOICE</b>: UP takes the lowest note up an octave, DOWN the highest down. The next 16 notes are drawn below.</td></tr>
+                                            <tr><td>PHRASE</td><td>The contour the Phrase dial follows: Cadence 1&ndash;4, Saw, Triangle, Sine, Pulse or <b>User</b> (click or drag on the drawing to draw it). Its length in <b>BARS</b> (or LOOPS), and <b>SYNC</b>: BARS runs on pattern time, LOOP restarts with the track's loop.</td></tr>
+                                            <tr><td>LOCKS</td><td>The selected steps and a lane per locked parameter. See <a href="#locks">Step locks</a>.</td></tr>
+                                            <tr><td>RANDOM</td><td>Every parameter's random amount and its R / C timing, then Variance, Rate, Slew, Lock and the random sequence buttons. See <a href="#random">Randomness</a>.</td></tr>
+                                            <tr><td>SONG</td><td>The song: up to 64 entries, each a pattern played for a number of bars. See <a href="#song">Song mode</a>.</td></tr>
+                                            <tr><td>SETUP</td><td><b>TYPE</b> (NOTE or CC), the <b>CC</b> number for CC tracks, <b>REPEATS</b> (CHOKE: the next pulse cuts the repeats; TAIL: bursts overlap), <b>MODE</b> (EUCLID or SEQ; CYC MODE in Cycle edit) and <b>CHANNEL</b> (1&ndash;16: the receivers on that channel play the track).</td></tr>
+                                            <tr><td>Gear</td><td>The DEVICE page: the device's own settings. See <a href="#device">Device settings</a>.</td></tr>
+                                        </table>
+                                    </div>
+
+                                    <p>
+                                        <b>Scales:</b> Chromatic, Major, Natural Minor, Harmonic Minor, Melodic Minor, Dorian, Phrygian, Lydian, Mixolydian,
+                                        Locrian, Major Pentatonic, Minor Pentatonic, Blues, Major Blues, Whole Tone, Diminished (H-W), Diminished (W-H),
+                                        Phrygian Dominant, Hungarian Minor, Double Harmonic, Japanese (In), Hirajoshi, Arabic, and User. Scale, root and pool
+                                        are per track, and a cycle can have its own.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ SEQ mode -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="seq">
+
+                                    <h2>SEQ Mode &amp; Recording</h2>
+                                    <div class="ProductTagline">
+                                        Any track, or any single cycle of a track, can be a classic step sequencer instead of a Euclidean one.
+                                    </div>
+
+                                    <p>
+                                        Set <b>MODE</b> to <b>SEQ</b> on the SETUP page. Each step holds a chord of up to 8 notes (or nothing: a rest), its own
+                                        velocity, and a gate length in steps. Steps, Division and Length still set the loop, so cycles, randomness and patterns work
+                                        as usual. When you switch an empty track to SEQ, it is filled from the hits that were playing, so the rhythm carries over.
+                                    </p>
+
+                                    <h3>Editing steps</h3>
+                                    <ul class="ProductFeatures">
+                                        <li><b>Click</b> a step on the STEPS page to select it. It lights green and the KEYS page shows its notes.</li>
+                                        <li>On the <b>KEYS</b> page (or the floating window's keyboard), click keys to add or remove notes from the selected step's chord. <b>REST</b> removes all its notes.</li>
+                                        <li><b>Right-click</b> (or <kbd>Alt</kbd>+click) a step to make it a rest.</li>
+                                        <li><kbd>Ctrl</kbd>+click steps to select several for <a href="#locks">locks</a>. KEYS then edits all of them together.</li>
+                                        <li>The <b>LOCKS</b> page's first lanes are <b>N.VEL</b> (velocity) and <b>GATE</b> (1&ndash;16 steps): click or drag to set, <kbd>Ctrl</kbd>+click for the default.</li>
+                                    </ul>
+
+                                    <h3>What applies in SEQ mode</h3>
+                                    <p>
+                                        Notes play as entered, plus <b>Pitch</b>, kept in the scale. Velocity locks, randomness, Accent, Ramp, Prob, Repeats, Timing,
+                                        Delay and Sustain still apply. Pulses, Rotate, Voicing and Phrase have no effect: their dials dim, and so do the PHRASE and
+                                        VOICING pages' rows.
+                                    </p>
+
+                                    <h3>Scales in SEQ mode</h3>
+                                    <p>
+                                        With any scale other than Chromatic, the track stays in the scale: a note outside it moves to the <b>nearest scale
+                                        note</b>, going <b>up</b> on a tie. Keys outside the scale are greyed on the KEYS page, and notes you play in are moved into the
+                                        scale before they sound and before they're recorded. <b>Changing the scale, root or a User note moves the stored notes</b> onto
+                                        the new scale. That change is one undo step, so Live's undo brings them back.
+                                    </p>
+
+                                    <h3 id="recording">Recording</h3>
+                                    <p>
+                                        Play notes into the <b>sequencer's own MIDI track</b>: arm it, or set its Monitor to <i>In</i>. Select a SEQ-mode track and
+                                        turn on <b>REC</b>. Notes go into the edit track's sequence, or the edited cycle's in Cycle edit. REC only turns on in SEQ
+                                        mode, and goes off when the edit track leaves it.
+                                    </p>
+                                    <ul class="ProductFeatures">
+                                        <li><b>Playing: live recording.</b> Each note goes to the nearest step (past the loop's last step, the next loop's first), and its length is rounded to whole steps. Keys played together form a chord.</li>
+                                        <li><b>Stopped: step recording.</b> Each chord you play goes to the <b>cursor</b> step (blinking red), and when you let go of all keys the cursor moves to the next step. Click a step to move the cursor.</li>
+                                        <li><b>OVD</b> (overdub): off (the default), notes played on a step that already has notes replace them. On, they're added to the step's chord.</li>
+                                        <li>One recording, from REC on to REC off, is one undo step.</li>
+                                    </ul>
+
+                                    <h3>Monitoring</h3>
+                                    <p>
+                                        In SEQ mode, the keys you play sound at once on the edit track's receiver, with REC on or off, moved into the scale as they
+                                        would be recorded (not on a CC track). The notes also still pass through the sequencer's own track.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Patterns -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="patterns">
+
+                                    <h2>Patterns, Mutes, Temp &amp; Song</h2>
+
+                                    <h3>Patterns</h3>
+                                    <p>
+                                        Talea holds 16 patterns. A pattern is the whole state of the 16 tracks, mutes included. Click a <a href="#buttons">pattern
+                                        button</a> to queue a switch: it waits for the <b>PAT SWITCH</b> timing on the DEVICE page (now, beat, bar or end of the
+                                        pattern), and when stopped it is immediate. <kbd>Ctrl</kbd>+click or <kbd>Shift</kbd>+click builds a <b>chain</b>: each
+                                        time a pattern ends, the next one in the chain starts, round and round. A switch ends Temp, and the dials follow it.
+                                    </p>
+
+                                    <h3 id="mutes">Mutes</h3>
+                                    <p>
+                                        Turn on <b>MUTE TRACKS</b> (its frame blinks red) and the track buttons mute instead of selecting: orange plays, blue-grey is
+                                        muted. The display shows the Mute view with two settings: <b>APPLY</b> (when staged changes land: now, beat, bar or pattern
+                                        end) and <b>ON MUTE</b> (FINISH lets a sounding note and its repeats play out, CUT stops them).
+                                    </p>
+                                    <ul class="ProductFeatures">
+                                        <li><b>Click</b> a track button to stage a change (it blinks slowly). <b>APPLY MUTES</b> commits all staged changes at the next mute boundary (blinking fast until then).</li>
+                                        <li><kbd>Ctrl</kbd>+click mutes or unmutes a track at once.</li>
+                                        <li>Turning MUTE TRACKS off, or clicking a page tab, drops what's staged. Stopped, APPLY and <kbd>Ctrl</kbd>+click mute at once.</li>
+                                    </ul>
+
+                                    <h3 id="temp">Temp</h3>
+                                    <p>
+                                        Turn on <b>TEMP MODE</b> to experiment: every pattern edit is temporary until you decide. Click it off to throw the changes
+                                        away, or <kbd>Ctrl</kbd>+click it off to keep them. While playing, the revert waits for the <b>TEMP OFF</b> timing on the
+                                        DEVICE page (default: the next bar), with a yellow frame blinking; a click meanwhile cancels it. Mutes are never reverted,
+                                        and a pattern switch or Live's undo ends Temp, reverting. TEMP MODE is a Live parameter, so a controller button or automation
+                                        can hold it. The pattern saved with the set never includes Temp's changes.
+                                    </p>
+
+                                    <h3 id="song">Song mode</h3>
+                                    <p>
+                                        The <b>SONG</b> page arranges patterns into a song of up to 64 entries, each playing one pattern for a number of bars. The
+                                        song is laid on <b>Live's timeline</b>: the song's bar 1 is Live's bar 1, so wherever Live plays from (a cue, a loop wrap, a
+                                        jump), the song plays what it has there, as if it had played from the start.
+                                    </p>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Row</th><th>What it does</th></tr>
+                                            <tr><td>SONG, LOOP</td><td>SONG turns song mode on. LOOP goes back to the first entry after the last; without it, the sequencer is silent past the end, as an arrangement clip ends.</td></tr>
+                                            <tr><td>ENTRIES</td><td>Each entry's pattern (<i>P3</i>) over its bars (<i>x4</i>). Click selects one; <b>+</b> after the last adds the playing pattern. A bar marks the entry playing. With more than 16 entries, pages pick which 16 show.</td></tr>
+                                            <tr><td>PATTERN</td><td>Click: the pattern the selected entry plays. <kbd>Ctrl</kbd>+click: add that pattern as a new entry after the selected one.</td></tr>
+                                            <tr><td>BARS</td><td>How long the selected entry plays (1&ndash;999 bars), or a preset: 1, 2, 4, 8, 16, 32, or PAT = the pattern's own length.</td></tr>
+                                            <tr><td>EDIT</td><td>ADD the playing pattern, INSERT a copy before the selected entry, DELETE the selected entry, or CLEAR SONG.</td></tr>
+                                            <tr><td>STATUS</td><td>Where the song is: entry, pattern and bar.</td></tr>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        Turning the song on, and every edit, takes effect on the next bar line (at once when stopped). Switching patterns by hand
+                                        takes over from the song, as launching a clip takes over from Live's arrangement: <b>BACK TO SONG</b> appears, and returns
+                                        to the song, where the timeline is, on the next bar line.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Copy -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="copy">
+
+                                    <h2>Copy, Paste &amp; Clear</h2>
+
+                                    <p>
+                                        <b>CPY</b>, <b>PST</b> and <b>CLR</b> arm copy, paste or clear (one at a time; the armed one is lit). The next click on a target acts on it:
+                                    </p>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Target</th><th>What is copied, pasted or cleared</th></tr>
+                                            <tr><td>A track button</td><td>The whole track: values, steps, pool, scale, channel, cycles, random, locks, sequence and mute. A grouped track stands for its group. Copied tracks paste from the track clicked on, keeping their spacing (tracks 1, 2 and 4 pasted on track 5 land on 5, 6 and 8).</td></tr>
+                                            <tr><td>A step (STEPS page)</td><td>The step: on or off, its locks and pool, and in SEQ mode its notes. In Cycle edit, the edited cycle's.</td></tr>
+                                            <tr><td>A pattern button</td><td>The whole slot as it plays. Copied tracks can also be pasted into a slot, on their own track numbers.</td></tr>
+                                            <tr><td>A CYCLE cell</td><td>The cycle's overrides, step edits, locks and mute. Pasting past the last cycle adds cycles.</td></tr>
+                                            <tr><td>A dial</td><td>One parameter: copy takes the value it shows; clear resets it to the default with no random amount (or removes a cycle override or the selected steps' lock). A copied value pastes onto track buttons (a whole group) and CYCLE cells.</td></tr>
+                                        </table>
+                                    </div>
+                                    <ul class="ProductFeatures">
+                                        <li>CPY and CLR disarm after one target. <kbd>Ctrl</kbd>+click CLR to keep it armed until you click it again.</li>
+                                        <li>PST disarms after one paste; <kbd>Ctrl</kbd>+click the target to paste and keep it armed for more. PST is dimmed while there's nothing to paste.</li>
+                                        <li>The clipboard isn't part of a pattern, so you can paste into another one.</li>
+                                    </ul>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Random -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="random">
+
+                                    <h2>Randomness</h2>
+
+                                    <p>
+                                        Each track has a random sequence of values per parameter. The <b>RANDOM</b> page sets how far each one moves its parameter:
+                                        an amount from &minus;100 to +100 % for each of the 15 parameters that can be randomised (Steps, Division and Length can't, because
+                                        they set the loop). Positive amounts push the value up, negative ones down. A blue frame on the RANDOM tab shows the track has
+                                        random amounts.
+                                    </p>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Control</th><th>What it does</th></tr>
+                                            <tr><td>R / C</td><td>Next to each amount: <b>R</b> takes a new value at the random Rate, <b>C</b> once per cycle loop.</td></tr>
+                                            <tr><td>VAR</td><td>Variance: the chance each random value is re-rolled when the sequence comes round. 0 = the same values forever, so random can be a fixed, repeatable variation; 100 % = new values every pass.</td></tr>
+                                            <tr><td>RATE</td><td>How fast the track's random values advance.</td></tr>
+                                            <tr><td>SLEW</td><td>Glides between random values instead of jumping.</td></tr>
+                                            <tr><td>LOCK</td><td>Freezes the random values where they are now.</td></tr>
+                                            <tr><td>SEQ</td><td><b>REGEN</b> rolls new values. <b>PHASE &minus; / +</b> shifts the random sequence. <b>PROB &minus; / +</b> shifts which notes Prob skips. <b>CLEAR ALL</b> sets every amount to 0.</td></tr>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        In Cycle edit the amounts are the edited cycle's own; Variance, Rate, Slew, Lock and the buttons stay the track's.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ CC -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="cc">
+
+                                    <h2>CC Tracks</h2>
+
+                                    <p>
+                                        Set <b>TYPE</b> to <b>CC</b> on the SETUP page and the track plays <b>controller values</b> instead of notes. The rhythm works as
+                                        usual, and each pulse sends a value:
+                                    </p>
+                                    <ul class="ProductFeatures">
+                                        <li><b>Value = Velocity</b> (0&ndash;127), with locks, randomness, Accent and Ramp.</li>
+                                        <li><b>Glide = Sustain</b>: 0 jumps to the new value, higher settings glide to it.</li>
+                                        <li>The receiver on the track's channel sends it as MIDI Control Change, using the <b>CC</b> number on the SETUP page (0&ndash;119), to the device after it. Map it in the instrument, or use it as an instrument's MIDI CC input.</li>
+                                        <li>The pitch settings and the KEYS, SCALE, PHRASE and VOICING pages don't apply.</li>
+                                    </ul>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Window -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="window">
+
+                                    <h2>The Floating Window</h2>
+
+                                    <a href="../images/talea-m4l-window.png" class="ProductThumb" target="_blank" title="Click to enlarge">
+                                        <img src="../images/talea-m4l-window.png" alt="Talea's floating window, with the panel, the display and a keyboard" />
+                                    </a>
+                                    <div class="ProductThumbHint">The floating window. Click to enlarge</div>
+
+                                    <p style="padding-top:12px;">
+                                        The <b>Window</b> button (right of On) opens a copy of the whole panel in a window of its own, floating over Live, so it stays
+                                        when you select another track. It has the panel on top, the display under it, and a <b>keyboard</b> along the bottom that is
+                                        always there: it works as the KEYS page does (pool, step pools, SEQ chords), over 5 octaves, with <b>&lt;</b> and <b>&gt;</b>
+                                        to shift it, and REST and TRACK POOL beside it. That's why the window's tabs have no KEYS page.
+                                    </p>
+                                    <ul class="ProductFeatures">
+                                        <li>Everything in the window is the device itself: a change in one shows in the other.</li>
+                                        <li>With <b>PAGE SYNC</b> on (the default, DEVICE page), the window and the device show the same page; off, each shows its own.</li>
+                                        <li>The <b>pin</b> keeps it on top of every window. Unpinned, Live can cover it, and the device's Window button brings it to the front.</li>
+                                        <li>Live's zoom doesn't reach Max windows, so set the window's size with <b>WINDOW</b> (100&ndash;200 %) on the DEVICE page.</li>
+                                        <li>The window opens with the set if it was open when the set was saved.</li>
+                                    </ul>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Device -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="device">
+
+                                    <h2>Device Settings</h2>
+
+                                    <p>The gear right of the page tabs opens the DEVICE page, with settings for the whole sequencer:</p>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Setting</th><th>What it does</th></tr>
+                                            <tr><td>PAT SWITCH</td><td>When a queued pattern switches: NOW, on the next BEAT, BAR or at the end of the PATTERN.</td></tr>
+                                            <tr><td>TEMP OFF</td><td>When TEMP's revert lands while playing: NOW, BEAT, BAR (the default) or PATTERN. Keeping, and reverting while stopped, are at once.</td></tr>
+                                            <tr><td>WINDOW</td><td>The floating window's size, 100&ndash;200 %.</td></tr>
+                                            <tr><td>PAGE LOCK</td><td>On (the default): turning a dial leaves the page as it is. Off: the display shows the dial's page.</td></tr>
+                                            <tr><td>PAGE SYNC</td><td>On (the default): the device and the floating window show the same page. Off: each its own.</td></tr>
+                                            <tr><td>Instance</td><td>Which receivers follow this sequencer (A&ndash;D).</td></tr>
+                                            <tr><td>AHEAD</td><td>Look-ahead: how many steps early the sequencer sends each step to the receivers (4&ndash;16, default 4). More gives a busy Live interface more room before a note could be late.</td></tr>
+                                            <tr><td>Status</td><td>The sequencer's state: its instance, the receivers it hears and any problem.</td></tr>
+                                        </table>
+                                    </div>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Receiver -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="receiver">
+
+                                    <h2>The Track Receiver</h2>
+
+                                    <p>
+                                        The <b>Talea Track Receiver</b> goes before the instrument on each track Talea should play. It has three settings:
+                                    </p>
+                                    <div class="ManualTableWrap">
+                                        <table class="ManualTable">
+                                            <tr><th>Control</th><th>What it does</th></tr>
+                                            <tr><td>Instance</td><td>The sequencer it follows (A&ndash;D), matching that sequencer's Instance.</td></tr>
+                                            <tr><td>Channel</td><td>The channel it plays (1&ndash;16): every Talea track whose SETUP CHANNEL is set to it.</td></tr>
+                                            <tr><td>Status, reset</td><td>A status line counting the notes played, and any steps that arrived too late (see <a href="#tips">Tips</a>). <i>reset</i> sets the counts back to zero.</td></tr>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        The receiver doesn't sequence anything itself: the sequencer sends it each step's notes ahead of time, and it plays them on
+                                        Max's high-priority scheduler at the exact time, with Live's tempo. A note always ends on the channel it started on, even if its
+                                        track moves to another channel meanwhile. CC tracks come out on MIDI channel 1.
+                                    </p>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Saving -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="saving">
+
+                                    <h2>Saving &amp; Undo</h2>
+
+                                    <ul class="ProductFeatures">
+                                        <li><b>Saved with the set</b>: all 16 patterns, which one plays, the song, the edit track and group, and the device settings are stored with the Live set and come back when it loads.</li>
+                                        <li>The pattern is stored once your edits pause for half a second, so a dial turned through many values is stored once. An edit made in the half second before you save the set may not be in the saved file.</li>
+                                        <li><b>Undo</b>: each stored change is one step in Live's undo history (<i>Change in Talea Sequencer</i>). Undo and redo are heard from the next 16th, like an edit.</li>
+                                        <li>Selecting a track, a page or steps isn't an edit, so it isn't an undo step.</li>
+                                    </ul>
+
+                                    <div class="BackToTop"><a href="#top">Back to top</a></div>
+                                </td>
+                            </tr>
+
+                            <!-- ============================================================ Tips -->
+                            <tr>
+                                <td class="ProductSection ProductSectionDivided" id="tips">
+
+                                    <h2>Tips &amp; Troubleshooting</h2>
+
+                                    <ul class="ProductFeatures">
+                                        <li><b>Nothing plays.</b> A new track has 0 pulses: turn up Pulses, or switch it to SEQ mode and enter notes. Check that the sequencer is On, that a receiver with the same Instance sits <i>before</i> the instrument, and that the receiver's Channel matches the track's CHANNEL on the SETUP page.</li>
+                                        <li><b>A track plays on the wrong instrument.</b> Check each track's CHANNEL: several tracks on one channel all play on that channel's receivers.</li>
+                                        <li><b>The devices won't load their scripts.</b> Keep every file from the zip together in one folder.</li>
+                                        <li><b>A dial won't turn.</b> It's dimmed because it has no effect right now: in SEQ mode (Pulses, Rotate, Voicing, Phrase) or with steps selected (Steps, Pulses, Rotate, Division, Length can't be locked).</li>
+                                        <li><b>Late or missed steps.</b> Warnings go to the Max Console (<i>MISS</i>, <i>LATE</i>) and the receiver counts them. Raise <b>AHEAD</b> on the DEVICE page to give Live's interface more room. Loading a plugin pauses all of Live, Max included; playback carries on in place afterwards.</li>
+                                        <li><b>Two tracks cut each other's notes.</b> Two tracks on one channel playing the same pitch can end each other's note. Give them different notes or channels.</li>
+                                        <li><b>Long, evolving patterns</b>: give tracks different Steps or Lengths (e.g. 16, 13 and 7 steps). They drift against each other and only line up again after a long time.</li>
+                                    </ul>
+
+                                    <h3>Known limits</h3>
+                                    <ul class="ProductFeatures">
+                                        <li>4/4 time only.</li>
+                                        <li>Switching Live's loop on or off, or moving it, within a step or two of its end can lose those steps: Live tells devices about loop changes late.</li>
+                                        <li>After a click on the timeline while playing, the step clicked to can be lost.</li>
+                                        <li>The Rack module's Harmony knob isn't here yet, and nor are its clock, IN expander and phrase CV.</li>
+                                    </ul>
+
+                                    <div class="ProductDownload">
+                                        <a href="https://github.com/Bezmont/Talea/releases" class="DownloadButton" target="_blank">Download Talea for Max for Live</a>
+                                        <div class="ProductRequirements">
+                                            Free for Ableton Live 12 with Max for Live. Unzip it into a folder of your User Library and keep its files together.
+                                        </div>
+                                        <div class="ProductLinks">
+                                            <a href="../">VCV Rack version</a>
+                                            &middot;
+                                            <a href="https://github.com/Bezmont/Talea" target="_blank">Source code (GPLv3)</a>
+                                            &middot;
+                                            <a href="https://github.com/Bezmont/Talea/issues" target="_blank">Report a problem</a>
+                                            &middot;
+                                            <a href="../../">More Jezric Software</a>
+                                        </div>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </center>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div id="imageOverlay" class="ImageOverlay" title="Click to close">
+        <img id="imageOverlayImg" alt="" />
+    </div>
+
+
+    <script src="../../../scripts/jquery-3.3.1.js"></script>
+
+    <script src="../../../scripts/bootstrap.js"></script>
+
+    <script language="javascript">
+
+
+            $(document).ready(function () {
+                SetMainTable();
+
+                $('.ProductThumb').click(function (e) {
+                    e.preventDefault();
+                    $('#imageOverlayImg').attr('src', $(this).attr('href')).attr('alt', $(this).find('img').attr('alt'));
+                    $('#imageOverlay').fadeIn(150);
+                });
+
+                $('#imageOverlay').click(function () {
+                    $(this).fadeOut(150);
+                });
+
+                $(document).keydown(function (e) {
+                    if (e.key === 'Escape' || e.keyCode === 27) {
+                        $('#imageOverlay').fadeOut(150);
+                    }
+                });
+            });
+
+            $(window).resize(function () {
+                SetMainTable();
+            });
+
+
+            function SetMainTable()
+            {
+                if ($(window).width() >= Number(800))
+                {
+                    $(mainContentTable).width(750);
+                }
+                else
+                {
+                    $(mainContentTable).width(300);
+                }
+            }
+
+    </script>
+
+</body>
+</html>
